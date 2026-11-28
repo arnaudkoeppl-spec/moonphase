@@ -1,0 +1,4 @@
+flask>=2.3
+ephem>=4.1
+apscheduler>=3.10
+pillow>=9.0   # preview.py only — not needed on the Pi

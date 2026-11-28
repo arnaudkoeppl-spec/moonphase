@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+  #moon{position:absolute;inset:0;margin:auto;height:92vh;width:92vh;
+        object-fit:contain;image-rendering:pixelated;
+        transition:opacity 1.5s ease, filter .6s ease}
+</style></head>
+<body><img id="moon" alt="">
+<script>
+let key = null;
+const m = document.getElementById("moon");
+async function tick(){
+  try{
+    const d     = await (await fetch("/api/display")).json();
+    if (d.phase_key !== key){ key = d.phase_key; m.src = `/static/phases/${key}.png`; }
+    m.style.opacity = d.brightness > 0 ? 1 : 0;
+    m.style.filter  = `brightness(${d.brightness/100})`;
+  }catch(e){}
+}
+tick(); setInterval(tick, 30000);
+</script></body></html>
